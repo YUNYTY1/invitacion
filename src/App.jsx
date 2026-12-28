@@ -47,6 +47,33 @@ export default function App() {
   return (
     <>
       <style>{`
+        /* Evitar desbordes horizontales en celular */
+        html, body, #root {
+          max-width: 100%;
+          overflow-x: hidden;
+        }
+
+        /* Motas detrás del contenido para que no tapen textos ni botones */
+        .aurora {
+          pointer-events: none;
+          z-index: 0;
+        }
+        .mota,
+        [class*="mota"],
+        .escudo-flotante {
+          pointer-events: none;
+          z-index: 1 !important;
+        }
+        main,
+        .portada-dorada > *,
+        section > *,
+        .btn,
+        button,
+        a.btn {
+          position: relative;
+          z-index: 5;
+        }
+
         @keyframes luzRojaFrase {
           0%, 100% {
             color: #fff3ee;
@@ -63,6 +90,11 @@ export default function App() {
           }
         }
         .frase-luz-roja {
+          max-width: 18ch;
+          margin-left: auto;
+          margin-right: auto;
+          font-size: clamp(1.25rem, 5.4vw, 1.95rem) !important;
+          line-height: 1.25;
           animation: luzRojaFrase 2.2s ease-in-out infinite;
         }
         html.calma .frase-luz-roja {
@@ -100,6 +132,8 @@ export default function App() {
         .portada-dorada {
           position: relative;
           border-radius: 9999px 9999px 1.25rem 1.25rem;
+          padding-left: clamp(1.35rem, 6.5vw, 2.25rem) !important;
+          padding-right: clamp(1.35rem, 6.5vw, 2.25rem) !important;
           overflow: hidden;
           box-shadow:
             0 0 28px rgba(217, 190, 130, 0.24),
@@ -287,6 +321,12 @@ export default function App() {
           text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
         }
         .btn-oro-vivo {
+          width: 100%;
+          max-width: 21rem;
+          margin-left: auto;
+          margin-right: auto;
+          white-space: nowrap;
+          font-size: clamp(0.82rem, 3.6vw, 0.98rem);
           background: linear-gradient(120deg, #c99e48 0%, #fff0c2 28%, #f3dfab 50%, #b98b34 76%, #fff3cc 100%);
           background-size: 260% 260%;
           color: #3a070b;
@@ -325,14 +365,14 @@ export default function App() {
         <i key={i} className="mota" style={{ left: `${(i * 47) % 100}%`, animationDuration: `${9 + (i % 7) * 2}s`, animationDelay: `${(i % 9) * 0.8}s` }} />
       ))}
 
-      <main className="mx-auto max-w-md pb-10" inert={abierto ? undefined : ""}>
+      <main className="mx-auto max-w-md px-3 pb-10" inert={abierto ? undefined : ""}>
         <Seccion fondo={C.fondos.portada} className="portada portada-dorada min-h-svh flex flex-col justify-center">
-          <p className="frase-luz-roja italic text-[clamp(1.65rem,7.5vw,2.35rem)] leading-snug tracking-wide">
+          <p className="frase-luz-roja italic leading-snug tracking-wide">
             Te invito a mis 50 años
           </p>
           {invitado && <p className="italic text-suave mt-2">Para {invitado}</p>}
           <FotoHero visible={abierto} />
-          <h1 className="brillo texto-oro-suave text-[clamp(2.75rem,15vw,3.75rem)] leading-tight italic">{C.apodo}</h1>
+          <h1 className="brillo texto-oro-suave text-[clamp(2.5rem,13.5vw,3.75rem)] leading-tight italic">{C.apodo}</h1>
           <p className="kicker kicker-oro mt-3">{C.nombre}</p>
           <p className="frase my-4 italic text-suave">{C.frase}</p>
           <a href="#rsvp" className="btn btn-oro-vivo">Confirmar asistencia</a>
