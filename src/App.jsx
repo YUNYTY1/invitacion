@@ -33,7 +33,69 @@ export default function App() {
     if (audio.current) {
       audio.current.volume = VOLUMEN_MUSICA;
     }
+
+    const detenerMusica = () => {
+      const el = audio.current;
+      if (!el) return;
+      el.pause();
+      try {
+        el.currentTime = 0;
+      } catch {}
+      setSonando(false);
+    };
+
+    const alCambiarVisibilidad = () => {
+      if (document.hidden) {
+        detenerMusica();
+      }
+    };
+
+    window.addEventListener("pagehide", detenerMusica);
+    window.addEventListener("beforeunload", detenerMusica);
+    document.addEventListener("visibilitychange", alCambiarVisibilidad);
+
+    return () => {
+      window.removeEventListener("pagehide", detenerMusica);
+      window.removeEventListener("beforeunload", detenerMusica);
+      document.removeEventListener("visibilitychange", alCambiarVisibilidad);
+      detenerMusica();
+    };
   }, []);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+
+    if (!abierto) {
+      const prevHtmlOverflow = html.style.overflow;
+      const prevBodyOverflow = body.style.overflow;
+      const prevBodyPosition = body.style.position;
+      const prevBodyWidth = body.style.width;
+      const prevBodyTop = body.style.top;
+      const prevBodyTouch = body.style.touchAction;
+
+      html.classList.add("apertura-activa");
+      html.style.overflow = "hidden";
+      body.style.overflow = "hidden";
+      body.style.position = "fixed";
+      body.style.width = "100%";
+      body.style.top = "0";
+      body.style.touchAction = "none";
+      window.scrollTo(0, 0);
+
+      return () => {
+        html.classList.remove("apertura-activa");
+        html.style.overflow = prevHtmlOverflow;
+        body.style.overflow = prevBodyOverflow;
+        body.style.position = prevBodyPosition;
+        body.style.width = prevBodyWidth;
+        body.style.top = prevBodyTop;
+        body.style.touchAction = prevBodyTouch;
+      };
+    }
+
+    html.classList.remove("apertura-activa");
+  }, [abierto]);
 
   const abrir = () => {
     setAbierto(true);
@@ -51,6 +113,26 @@ export default function App() {
         html, body, #root {
           max-width: 100%;
           overflow-x: hidden;
+        }
+
+        /* Bloqueo duro cuando la invitación aún está cerrada */
+        html.apertura-activa,
+        html.apertura-activa body {
+          overflow: hidden !important;
+          height: 100dvh !important;
+          overscroll-behavior: none !important;
+          touch-action: none !important;
+        }
+
+        /* El overlay de apertura siempre encima y a pantalla completa */
+        .apertura,
+        [class*="apertura"] {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100% !important;
+          height: 100dvh !important;
+          z-index: 9999 !important;
+          overflow: hidden !important;
         }
 
         /* Motas detrás del contenido para que no tapen textos ni botones */
