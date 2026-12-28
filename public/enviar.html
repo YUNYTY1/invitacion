@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Enviar invitaciones — Los 50 de Pocho</title>
+  <style>
+    :root {
+      --guinda: #4a0a0f;
+      --guinda-oscuro: #2f0508;
+      --crema: #f8f1e0;
+      --oro: #e6c985;
+      --oro-brillo: #fff0c2;
+      --oro-oscuro: #9d742b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: 1.5rem 1rem 2.5rem;
+      font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      color: var(--crema);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(230, 201, 133, 0.16), transparent 55%),
+        linear-gradient(180deg, #5d0d14 0%, var(--guinda) 45%, var(--guinda-oscuro) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes flujoOro {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .panel {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 1.75rem 1.4rem;
+      background: rgba(42, 6, 10, 0.92);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), 0 0 26px rgba(230, 201, 133, 0.18);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2.5px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(120deg, var(--oro-oscuro), var(--oro-brillo), #c99e48, var(--oro), var(--oro-oscuro));
+      background-size: 260% 260%;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: flujoOro 7s linear infinite;
+    }
+
+    .cabecera {
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .escudo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 0.75rem;
+      border-radius: 999px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--oro-oscuro), var(--oro-brillo), var(--oro-oscuro));
+      box-shadow: 0 0 18px rgba(230, 201, 133, 0.35);
+    }
+
+    .escudo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+      background: var(--crema);
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--oro);
+      margin: 0;
+    }
+
+    h1 {
+      margin: 0.25rem 0 0;
+      font-size: 1.65rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--oro-brillo);
+      text-shadow: 0 0 14px rgba(230, 201, 133, 0.3);
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--oro);
+    }
+
+    input {
+      width: 100%;
+      margin-top: 0.38rem;
+      padding: 0.82rem 0.95rem;
+      font: inherit;
+      color: var(--guinda-oscuro);
+      background: var(--crema);
+      border: 1.5px solid var(--oro);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(230, 201, 133, 0.35);
+    }
+
+    .fila-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 0.75rem;
+    }
+
+    .preview {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: rgba(248, 241, 224, 0.06);
+      border: 1px solid rgba(230, 201, 133, 0.35);
+    }
+
+    .preview-titulo {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--oro);
+      margin: 0 0 0.4rem;
+    }
+
+    .preview pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 0.86rem/1.45 system-ui, sans-serif;
+      color: var(--crema);
+    }
+
+    .acciones {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font: inherit;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-wa {
+      color: var(--guinda-oscuro);
+      border: 1px solid var(--oro-brillo);
+      background: linear-gradient(120deg, #c99e48, var(--oro-brillo), #e6c985, #b98b34);
+      background-size: 240% 240%;
+      animation: flujoOro 6s ease-in-out infinite;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 16px rgba(230, 201, 133, 0.3);
+    }
+
+    .btn-secundario {
+      color: var(--crema);
+      background: rgba(248, 241, 224, 0.08);
+      border: 1px solid rgba(230, 201, 133, 0.65);
+      font-weight: 600;
+    }
+
+    .estado {
+      min-height: 1.25rem;
+      margin: 0.7rem 0 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--oro);
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <header class="cabecera">
+      <div class="escudo">
+        <img src="fotos/escudo.png" alt="Escudo de la U" onerror="this.style.display='none'">
+      </div>
+      <p class="kicker">Panel privado</p>
+      <h1>Enviar invitación</h1>
+    </header>
+
+    <form id="f">
+      <label for="para">Nombre del invitado o familia
+        <input id="para" required placeholder="Ej. Familia Huamaní o Matías">
+      </label>
+
+      <div class="fila-2">
+        <label for="cel">Celular (opcional, 9 dígitos)
+          <input id="cel" inputmode="numeric" placeholder="987654321">
+        </label>
+        <label for="pases">Pases
+          <input id="pases" type="number" min="1" max="10" value="2" required>
+        </label>
+      </div>
+
+      <section class="preview" aria-live="polite">
+        <p class="preview-titulo">Vista previa del mensaje</p>
+        <pre id="previewTexto"></pre>
+      </section>
+
+      <div class="acciones">
+        <button type="submit" class="btn-wa">Abrir en WhatsApp</button>
+        <button type="button" id="copiarLink" class="btn-secundario">Copiar enlace personalizado</button>
+        <button type="button" id="copiarMsg" class="btn-secundario">Copiar mensaje completo</button>
+      </div>
+
+      <p id="estado" class="estado" role="status"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.querySelector("#f");
+    const paraEl = document.querySelector("#para");
+    const celEl = document.querySelector("#cel");
+    const pasesEl = document.querySelector("#pases");
+    const previewEl = document.querySelector("#previewTexto");
+    const estadoEl = document.querySelector("#estado");
+
+    function limpiarCelular(valor) {
+      let digitos = String(valor || "").replace(/\D/g, "");
+      if (digitos.startsWith("51") && digitos.length === 11) {
+        digitos = digitos.slice(2);
+      }
+      return digitos;
+    }
+
+    function construirDatos() {
+      const para = paraEl.value.trim() || "Invitado";
+      const pases = Math.min(10, Math.max(1, parseInt(pasesEl.value, 10) || 1));
+      const base = location.protocol === "file:" ? "https://tu-invitacion.netlify.app/" : new URL("./", location.href).href;
+      const link = new URL(base);
+      link.search = new URLSearchParams({ para, pases });
+
+      const texto = [
+        "✨ *¡Pocho cumple 50!* ✨",
+        "",
+        `Hola, ${para}. Queremos celebrarlo contigo.`,
+        "",
+        "📅 Martes, 5 de enero de 2027",
+        "🕗 8:00 p. m.",
+        `🎟️ Pases: ${pases}`,
+        "",
+        "Abre tu invitación y confirma aquí 👇",
+        link.toString()
+      ].join("\n");
+
+      const cel = limpiarCelular(celEl.value);
+      const numero = /^9\d{8}$/.test(cel) ? "51" + cel : "";
+      return { para, pases, link: link.toString(), texto, numero };
+    }
+
+    function actualizarPreview() {
+      const { texto } = construirDatos();
+      previewEl.textContent = texto;
+    }
+
+    [paraEl, celEl, pasesEl].forEach((el) => el.addEventListener("input", actualizarPreview));
+    actualizarPreview();
+
+    async function copiar(valor, mensajeOk) {
+      try {
+        await navigator.clipboard.writeText(valor);
+        estadoEl.textContent = mensajeOk;
+      } catch {
+        estadoEl.textContent = "No se pudo copiar automáticamente.";
+      }
+    }
+
+    document.querySelector("#copiarLink").addEventListener("click", () => {
+      const { link } = construirDatos();
+      copiar(link, "Enlace personalizado copiado.");
+    });
+
+    document.querySelector("#copiarMsg").addEventListener("click", () => {
+      const { texto } = construirDatos();
+      copiar(texto, "Mensaje completo copiado.");
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (location.protocol === "file:") {
+        estadoEl.textContent = "Primero publica la carpeta dist/ en internet.";
+        alert("Primero publica la carpeta en internet.");
+        return;
+      }
+      const { texto, numero } = construirDatos();
+      const urlWa = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+      window.open(urlWa, "_blank", "noopener,noreferrer");
+      estadoEl.textContent = numero ? `Abriendo WhatsApp para 51${numero.slice(2)}…` : "Abriendo WhatsApp para elegir contacto…";
+    });
+  </script>
+</body>
+</html>

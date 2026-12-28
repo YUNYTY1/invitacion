@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@theme {
+  --color-fondo: #4a0a0f;
+  --color-panel: #6d1016;
+  --color-oro: #f8f1e0;
+  --color-crema: #f8f1e0;
+  --color-suave: #e3c4bd;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-fondo text-crema font-serif text-center overflow-x-hidden;
+  }
+}
+@layer components {
+  .btn {
+    @apply block w-full min-h-12 mt-3 px-4 py-3 rounded-xl border border-oro/65 bg-fondo/75 text-oro text-xs uppercase tracking-[.2em] shadow-md active:scale-95 transition;
+  }
+  .btn-oro {
+    @apply bg-oro text-fondo font-semibold border-oro shadow-lg;
+  }
+  .kicker {
+    @apply text-oro/85 text-[0.7rem] uppercase tracking-[.26em];
+  }
+  .campo {
+    @apply w-full p-3 mt-1 mb-4 rounded-lg bg-fondo border border-oro/40 text-base;
+  }
+  .arco {
+    @apply rounded-t-[9rem] rounded-b-2xl border-2 border-oro/75 bg-fondo/80 backdrop-blur-[2px] px-6 pt-16 pb-5 shadow-2xl;
+  }
+  .arco > div:last-child {
+    @apply border-b-0 pb-1;
+  }
+  .arco dd {
+    @apply mt-1 text-[0.98rem] leading-relaxed text-crema;
+  }
+}
+
+/* Foto destacada en Detalles: integración cálida con el fondo vino */
+.foto-detalles::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(74, 10, 15, 0.72) 0%, rgba(74, 10, 15, 0.12) 32%, transparent 60%),
+    radial-gradient(circle at center, transparent 58%, rgba(42, 5, 8, 0.45) 100%);
+}
+
+/* Portada: fondo más oscuro y letras más legibles */
+.portada {
+  background: linear-gradient(#4a0a0fe6, #4a0a0fd9 60%, #4a0a0ff2), url("/fotos/portada.jpg") center/cover !important;
+  text-shadow: 0 2px 6px #000c;
+}
+.portada .kicker {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.portada .frase {
+  font-size: 1.1rem;
+  color: #fff8ea;
+}
+.portada .btn {
+  text-shadow: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.portada .brillo {
+  text-shadow: none;
+  filter: drop-shadow(0 3px 5px #000b);
+}
+
+/* Escudo como marca de agua, fijo al centro */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(85vw, 60svh, 26rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("/fotos/escudo.png") center/contain no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: escudo 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes escudo {
+  to {
+    scale: 1.08;
+    opacity: 0.2;
+  }
+}
